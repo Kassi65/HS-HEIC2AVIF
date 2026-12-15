@@ -1,0 +1,19 @@
+# Build-Ausgaben
+bin/
+obj/
+dist/
+TestResults/
+
+# Portables ImageMagick: lädt build.ps1 (SHA256-geprüft) von GitHub
+ImageMagick/
+
+# Nur lokal (z. B. Altbestände, Kundendaten)
+/_lokal/
+
+# Editor/IDE
+.vs/
+*.user
+.vscode/
+
+# Lokale Claude-Code-Einstellungen
+.claude/settings.local.json
