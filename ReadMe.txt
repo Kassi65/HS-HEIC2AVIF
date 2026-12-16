@@ -1,4 +1,4 @@
-﻿HS-HEIC2AVIF 1.1.0
+﻿HS-HEIC2AVIF 1.1.1
 ==================
 HubeSoft – MIT License – https://hubesoft.de
 
@@ -116,6 +116,8 @@ Website: https://hubesoft.de
 
 Version history
 ---------------
+1.1.1  Command-line script: the parameter names are now English (the German
+       names still work); no more error message on other Windows languages.
 1.1.0  User interface, installer and documentation in German, English,
        Spanish and French.
 1.0.0  First version.

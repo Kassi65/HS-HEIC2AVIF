@@ -58,7 +58,7 @@ Aus HEIC-Fotos entstehen ähnlich große AVIF-Dateien – beide Formate komprimi
 Kommandozeile (ein Ordner, mit Log-Datei):
 
 ```powershell
-.\HEIC2AVIF_loc.ps1 -Quelle 'D:\Webseite\bilder' -Rekursiv -MaxKante 1920 -OhneMetadaten
+.\HEIC2AVIF_loc.ps1 -Source 'D:\Webseite\bilder' -Recurse -MaxEdge 1920 -StripMetadata
 ```
 
 Weitere Hinweise stehen in der [ReadMe.de.txt](ReadMe.de.txt), die auch dem Programm beiliegt.

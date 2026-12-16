@@ -1,4 +1,4 @@
-﻿HS-HEIC2AVIF 1.1.0
+﻿HS-HEIC2AVIF 1.1.1
 ==================
 HubeSoft – MIT-Lizenz – https://hubesoft.de
 
@@ -91,12 +91,11 @@ Kommandozeile
 -------------
 Für Fortgeschrittene liegt HEIC2AVIF_loc.ps1 bei. Es wandelt einen ganzen
 Ordner ohne Oberfläche um und schreibt dort eine Log-Datei:
-  .\HEIC2AVIF_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv
-  .\HEIC2AVIF_loc.ps1 -Quelle 'D:\Webseite\bilder' -MaxKante 1920 -OhneMetadaten
-Weitere Parameter: -Qualitaet 1-100 (Standard 80), -Ueberschreiben,
--Sprache de|en|es|fr (Standard: wie Windows). Die Parameter gibt es auch
-auf Englisch (-Source, -Quality, -MaxEdge, -StripMetadata, -Recurse,
--Overwrite, -Language).
+  .\HEIC2AVIF_loc.ps1 -Source 'D:\Fotos\iPhone' -Recurse
+  .\HEIC2AVIF_loc.ps1 -Source 'D:\Webseite\bilder' -MaxEdge 1920 -StripMetadata
+Weitere Parameter: -Quality 1-100 (Standard 80), -Overwrite,
+-Language de|en|es|fr (Standard: wie Windows). Die früheren deutschen Namen
+(-Quelle, -Qualitaet, -MaxKante, ...) funktionieren weiterhin.
 Es nutzt dasselbe mitgelieferte ImageMagick und muss daher ebenfalls neben
 dem Ordner "ImageMagick" liegen.
 
@@ -124,6 +123,8 @@ Webseite: https://hubesoft.de
 
 Versionen
 ---------
+1.1.1  Befehlszeilen-Skript: Parameternamen jetzt englisch (die deutschen gelten
+       weiter); keine Fehlermeldung mehr bei anderen Windows-Sprachen.
 1.1.0  Oberfläche, Installationsprogramm und Anleitung in Deutsch, Englisch,
        Spanisch und Französisch.
 1.0.0  Erste Version.

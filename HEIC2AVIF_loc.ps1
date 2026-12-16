@@ -5,32 +5,34 @@
   nur wenn es dort fehlt, wird ein installiertes ImageMagick 7 aus dem PATH verwendet.
 
   Beispiele:
-    .\HEIC2AVIF_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv
-    .\HEIC2AVIF_loc.ps1 -Quelle 'D:\Webseite\bilder' -MaxKante 1920 -OhneMetadaten -Qualitaet 70
+    .\HEIC2AVIF_loc.ps1 -Source 'D:\Fotos\iPhone' -Recurse
+    .\HEIC2AVIF_loc.ps1 -Source 'D:\Webseite\bilder' -MaxEdge 1920 -StripMetadata -Quality 70
 
   Parameter:
-    -Quelle         Ordner mit den Fotos (AVIFs entstehen daneben)
-    -Qualitaet      AVIF-Qualität 1-100 (Standard 80; Programmstufen: 50 / 60 / 70 / 80)
-    -MaxKante       lange Kante höchstens so viele Pixel (0 = Originalgröße); es wird nur verkleinert
-    -OhneMetadaten  EXIF/XMP (GPS, Kamera, Aufnahmedatum) entfernen; das Farbprofil bleibt
-    -Rekursiv       Unterordner einbeziehen
-    -Ueberschreiben vorhandene AVIFs neu erzeugen (sonst übersprungen)
-    -Sprache        Meldungen in de, en, es oder fr (Standard: wie Windows, sonst Englisch)
-  Englische Namen der Parameter: -Source, -Quality, -MaxEdge, -StripMetadata, -Recurse, -Overwrite, -Language
+    -Source         Ordner mit den Fotos (AVIFs entstehen daneben)
+    -Quality        AVIF-Qualität 1-100 (Standard 80; Programmstufen: 50 / 60 / 70 / 80)
+    -MaxEdge        lange Kante höchstens so viele Pixel (0 = Originalgröße); es wird nur verkleinert
+    -StripMetadata  EXIF/XMP (GPS, Kamera, Aufnahmedatum) entfernen; das Farbprofil bleibt
+    -Recurse        Unterordner einbeziehen
+    -Overwrite      vorhandene AVIFs neu erzeugen (sonst übersprungen)
+    -Language       Meldungen in de, en, es oder fr (Standard: wie Windows, sonst Englisch)
+  Die früheren deutschen Namen (-Quelle, -Qualitaet, -MaxKante, -OhneMetadaten, -Rekursiv,
+  -Ueberschreiben, -Sprache) funktionieren weiterhin.
 #>
 param(
     [Parameter(Mandatory)][ValidateScript({ Test-Path -LiteralPath $_ -PathType Container })]
-    [Alias('Source')][string]$Quelle,
-    [ValidateRange(1,100)][Alias('Quality')][int]$Qualitaet = 80,
-    [ValidateRange(0,65535)][Alias('MaxEdge')][int]$MaxKante = 0,
-    [Alias('StripMetadata')][switch]$OhneMetadaten,
-    [Alias('Recurse')][switch]$Rekursiv,
-    [Alias('Overwrite')][switch]$Ueberschreiben,
-    [ValidateSet('de', 'en', 'es', 'fr')][Alias('Language')][string]$Sprache
+    [Alias('Quelle')][string]$Source,
+    [ValidateRange(1,100)][Alias('Qualitaet')][int]$Quality = 80,
+    [ValidateRange(0,65535)][Alias('MaxKante')][int]$MaxEdge = 0,
+    [Alias('OhneMetadaten')][switch]$StripMetadata,
+    [Alias('Rekursiv')][switch]$Recurse,
+    [Alias('Ueberschreiben')][switch]$Overwrite,
+    [ValidateSet('de', 'en', 'es', 'fr')][Alias('Sprache')][string]$Language
 )
 
-if (-not $Sprache) { $Sprache = (Get-UICulture).TwoLetterISOLanguageName }
-if ($Sprache -notin 'de', 'en', 'es', 'fr') { $Sprache = 'en' }
+# Eigene Variable: $Language ist auf vier Werte geprüft und nähme z. B. "it" nicht an
+$lang = if ($Language) { $Language } else { (Get-UICulture).TwoLetterISOLanguageName }
+if ($lang -notin 'de', 'en', 'es', 'fr') { $lang = 'en' }
 $texte = @{
     de = @{ Wandle = 'Wandle um: {0}'; Fehler = 'FEHLER'; Gesamt = ' Zusammen {0:N1} MB -> {1:N1} MB.'
             Fertig = 'Fertig: {0} umgewandelt, {1} übersprungen, {2} Fehler.{3} Log: {4}' }
@@ -40,7 +42,7 @@ $texte = @{
             Fertig = 'Terminado: {0} convertidas, {1} omitidas, {2} errores.{3} Registro: {4}' }
     fr = @{ Wandle = 'Conversion : {0}'; Fehler = 'ERREUR'; Gesamt = ' Au total {0:N1} Mo -> {1:N1} Mo.'
             Fertig = 'Terminé : {0} converties, {1} ignorées, {2} erreurs.{3} Journal : {4}' }
-}[$Sprache]
+}[$lang]
 
 $magick = Join-Path $PSScriptRoot 'ImageMagick\magick.exe'
 if (Test-Path -LiteralPath $magick) {
@@ -49,9 +51,9 @@ if (Test-Path -LiteralPath $magick) {
 else {
     $magick = (Get-Command magick -ErrorAction Stop).Source   # Abbruch, falls gar kein ImageMagick vorhanden
 }
-$log = Join-Path $Quelle ('heic2avif_{0:yyyyMMdd_HHmmss}.log' -f (Get-Date))
+$log = Join-Path $Source ('heic2avif_{0:yyyyMMdd_HHmmss}.log' -f (Get-Date))
 
-$dateien = Get-ChildItem -LiteralPath $Quelle -File -Recurse:$Rekursiv |
+$dateien = Get-ChildItem -LiteralPath $Source -File -Recurse:$Recurse |
            Where-Object { $_.Extension -in '.heic', '.heif', '.jpg', '.jpeg', '.png' }
 
 # Gleiche Regeln wie Converter.BuildArguments in der App – Änderungen in beiden nachziehen.
@@ -61,9 +63,9 @@ $dateien = Get-ChildItem -LiteralPath $Quelle -File -Recurse:$Rekursiv |
 #   +profile "!icc,*"  alle Profile außer ICC entfernen (EXIF/XMP weg, Farben bleiben richtig)
 #   -define heic:speed=8  rund doppelt so schnell wie der Standard bei kaum größeren Dateien
 $optionen = @('-auto-orient')
-if ($MaxKante -gt 0) { $optionen += '-resize', "${MaxKante}x${MaxKante}>" }
-if ($OhneMetadaten)  { $optionen += '+profile', '!icc,*' }
-$optionen += '-quality', $Qualitaet, '-define', 'heic:speed=8'
+if ($MaxEdge -gt 0) { $optionen += '-resize', "${MaxEdge}x${MaxEdge}>" }
+if ($StripMetadata)  { $optionen += '+profile', '!icc,*' }
+$optionen += '-quality', $Quality, '-define', 'heic:speed=8'
 
 $ok = 0; $skip = 0; $err = 0; $vorher = 0L; $nachher = 0L
 foreach ($f in $dateien) {
@@ -71,7 +73,7 @@ foreach ($f in $dateien) {
     $tmp  = "$ziel.part"
 
     # Idempotenz: vorhandene AVIFs nicht überschreiben
-    if ((Test-Path -LiteralPath $ziel) -and -not $Ueberschreiben) {
+    if ((Test-Path -LiteralPath $ziel) -and -not $Overwrite) {
         $skip++; "SKIP   $($f.FullName)" | Add-Content -LiteralPath $log -Encoding UTF8; continue
     }
 
