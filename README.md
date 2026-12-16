@@ -79,3 +79,5 @@ On first run the script downloads the portable ImageMagick from GitHub (verified
 HS-HEIC2AVIF is licensed under the [MIT License](LICENSE.txt) – © 2026 [HubeSoft](https://hubesoft.de).
 
 The packages contain the portable [ImageMagick](https://imagemagick.org) 7.1.2-36 unmodified ([ImageMagick licence](https://imagemagick.org/license/)). `magick.exe` contains statically linked libraries under their own licences, among others libheif and libde265 (LGPL), aom (BSD) and cairo (MPL); the complete list, licence texts and sources are in `ImageMagick\NOTICE.txt` in the package. HS-HEIC2AVIF only calls `magick.exe` as a separate program.
+
+Program page: [hubesoft.de/projekte/hs-heic2avif](https://hubesoft.de/projekte/hs-heic2avif/)

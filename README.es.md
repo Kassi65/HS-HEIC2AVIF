@@ -77,3 +77,5 @@ Se necesita un [.NET SDK](https://dotnet.microsoft.com/download) actual (probado
 HS-HEIC2AVIF se publica bajo la [licencia MIT](LICENSE.txt) – © 2026 [HubeSoft](https://hubesoft.de).
 
 Los paquetes incluyen sin modificar [ImageMagick](https://imagemagick.org) 7.1.2-36 portátil ([licencia de ImageMagick](https://imagemagick.org/license/)). `magick.exe` contiene bibliotecas con sus propias licencias, entre ellas libheif y libde265 (LGPL), aom (BSD) y cairo (MPL); la lista completa está en `ImageMagick\NOTICE.txt`. HS-HEIC2AVIF solo ejecuta `magick.exe` como programa aparte.
+
+Página del programa: [hubesoft.de/projekte/hs-heic2avif](https://hubesoft.de/projekte/hs-heic2avif/)
