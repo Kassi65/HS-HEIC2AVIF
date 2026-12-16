@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Windows.Forms;
+using HubeSoft.Design;
 
 namespace HubeSoft.HEIC2AVIF
 {
@@ -12,14 +13,12 @@ namespace HubeSoft.HEIC2AVIF
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+            args = Sprache.Start(args, Settings.LoadLanguage());   // /lang:… hat Vorrang vor der gespeicherten Wahl
+
             string magick = AppInfo.MagickPath;
             if (!File.Exists(magick))
             {
-                MessageBox.Show(
-                    $"ImageMagick wurde nicht gefunden:\n{magick}\n\n" +
-                    "Der Ordner „ImageMagick“ muss neben der Programmdatei liegen. " +
-                    "Bitte das Programm neu installieren bzw. das ZIP vollständig entpacken.",
-                    AppInfo.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(Texte.F("Fehler_Magick", magick), AppInfo.Name, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return 1;
             }
 

@@ -25,8 +25,8 @@ AppVerName={#AppName} {#AppVersion}
 AppPublisher=HubeSoft
 AppPublisherURL=https://hubesoft.de
 AppSupportURL=https://hubesoft.de
-AppCopyright=Copyright © 2026 HubeSoft – MIT-Lizenz
-AppComments=HEIC-, JPG- und PNG-Fotos in AVIF für das Web umwandeln
+AppCopyright=Copyright © 2026 HubeSoft – MIT License
+AppComments={cm:AppComment}
 VersionInfoVersion={#AppVersion}
 VersionInfoCompany=HubeSoft
 VersionInfoDescription={#AppName} Setup
@@ -56,8 +56,20 @@ SolidCompression=yes
 ; Läuft die App beim Update noch, wird sie zum Schließen aufgefordert
 CloseApplications=yes
 
+; Sprachauswahl beim Start, vorausgewählt ist die Windows-Sprache; die erste (Englisch) gilt als Rückfall
+ShowLanguageDialog=yes
+
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
+
+[CustomMessages]
+en.AppComment=Convert HEIC, JPG and PNG photos to AVIF for the web
+de.AppComment=HEIC-, JPG- und PNG-Fotos in AVIF für das Web umwandeln
+es.AppComment=Convertir fotos HEIC, JPG y PNG a AVIF para la web
+fr.AppComment=Convertir des photos HEIC, JPG et PNG en AVIF pour le web
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -66,8 +78,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "HEIC-, JPG- und PNG-Fotos in AVIF für das Web umwandeln"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "HEIC-, JPG- und PNG-Fotos in AVIF für das Web umwandeln"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "{cm:AppComment}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "{cm:AppComment}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent

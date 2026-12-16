@@ -102,7 +102,7 @@ namespace HubeSoft.HEIC2AVIF
             {
                 TryDelete(tmp);
                 string msg = Regex.Replace(stderr ?? "", @"\s+", " ").Trim();
-                return msg.Length > 0 ? msg : "ImageMagick-Exitcode " + exitCode;
+                return msg.Length > 0 ? msg : Texte.F("Fehler_Exitcode", exitCode);
             }
 
             if (File.Exists(target)) File.Delete(target);

@@ -1,78 +1,81 @@
+**English** · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md)
+
 # HS-HEIC2AVIF
 
-HEIC/HEIF-Fotos (z. B. vom iPhone) sowie JPG- und PNG-Bilder unter Windows in **AVIF** umwandeln – per Drag & Drop und lokal, ohne Upload. AVIF wird von allen großen Browsern angezeigt und ist damit das passende Format für Webseiten: Bei gleicher Bildqualität sind die Dateien deutlich kleiner als JPG. Auf Wunsch verkleinert das Programm die Bilder dabei und entfernt GPS- und Kameradaten. Ein portables ImageMagick ist enthalten; es muss nichts weiter installiert werden.
+Convert HEIC/HEIF photos (e.g. from an iPhone) as well as JPG and PNG images to **AVIF** on Windows – by drag & drop, locally, without uploading anything. All major browsers display AVIF, which makes it the right format for websites: considerably smaller files than JPG at the same image quality. On request the program also scales images down and removes GPS and camera data. A portable ImageMagick is included; nothing else needs to be installed.
 
 <p>
-  <img src="docs/screenshot-hell.png" alt="HS-HEIC2AVIF in heller Darstellung" width="49%">
-  <img src="docs/screenshot-dunkel.png" alt="HS-HEIC2AVIF in dunkler Darstellung" width="49%">
+  <img src="docs/screenshot-en-hell.png" alt="HS-HEIC2AVIF in light appearance" width="49%">
+  <img src="docs/screenshot-en-dunkel.png" alt="HS-HEIC2AVIF in dark appearance" width="49%">
 </p>
 
-## Funktionen
+## Features
 
-- HEIC-, HEIF-, JPG- und PNG-Dateien oder ganze Ordner (samt Unterordnern) ins Fenster ziehen und umwandeln
-- AVIF-Qualität in vier verständlichen Stufen; „Sehr hoch“ entspricht etwa einem JPG mit Qualität 92 bei rund 40–60 % weniger Dateigröße
-- Maximale Bildgröße für das Web wählbar (lange Kante 3840, 2560, 1920 oder 1280 Pixel) – es wird nur verkleinert
-- Metadaten (GPS, Kamera, Aufnahmedatum) wahlweise entfernen; das Farbprofil bleibt, damit die Farben im Browser stimmen
-- Ohne diese Option bleiben EXIF-, XMP- und Farbprofildaten erhalten; Hochkant-Fotos werden richtig gedreht
-- Liste und Statuszeile zeigen, wie viel kleiner die Dateien geworden sind
-- AVIF erhält Erstell- und Änderungsdatum des Originals; Ausgabe in den Ordner des Originals oder einen frei wählbaren Ordner
-- Vorhandene AVIFs werden übersprungen; Abbruch jederzeit ohne halbe Dateien
-- Helle und dunkle Darstellung (folgt standardmäßig Windows), Windows-Kontrastdesigns
-- Barrierearm: Mindestkontrast nach WCAG 2.1 AA, Schrift folgt der Windows-Textgröße, vollständig per Tastatur bedienbar, Statusmeldungen für Screenreader
-- Kommandozeilen-Skript `HEIC2AVIF_loc.ps1` für die Umwandlung ganzer Ordner ohne Oberfläche
+- Drag HEIC, HEIF, JPG and PNG files or whole folders (including subfolders) into the window and convert them
+- AVIF quality in four plain levels; “Very high” corresponds roughly to a JPG with quality 92 at about 40–60 % smaller files
+- Selectable maximum image size for the web (long edge 3840, 2560, 1920 or 1280 pixels) – images are only scaled down
+- Optionally remove metadata (GPS, camera, capture date); the colour profile is kept so colours stay correct in the browser
+- Without that option, EXIF, XMP and colour profile data are kept; portrait photos are rotated correctly
+- List and status line show how much smaller the files have become
+- The AVIF keeps the creation and modification date of the original; output next to the original or into any folder
+- Existing AVIFs are skipped; cancel at any time without leaving half-written files
+- Light and dark appearance (follows Windows by default), Windows contrast themes
+- Accessible: WCAG 2.1 AA minimum contrast, font follows the Windows text size, fully keyboard operable, status messages for screen readers
+- User interface and installer in German, English, Spanish and French – follows the Windows language, switchable at any time
+- Command-line script `HEIC2AVIF_loc.ps1` for converting whole folders without a user interface
 
-## Download und Installation
+## Download and installation
 
-Voraussetzung: Windows 10 oder 11 (64 Bit). Das benötigte .NET Framework 4.8 ist in Windows enthalten.
+Requirement: Windows 10 or 11 (64-bit). The required .NET Framework 4.8 is part of Windows.
 
-Unter [**Releases**](https://github.com/Kassi65/HS-HEIC2AVIF/releases/latest) gibt es:
+Available under [**Releases**](https://github.com/Kassi65/HS-HEIC2AVIF/releases/latest):
 
-| Datei | Beschreibung |
+| File | Description |
 |---|---|
-| `HS-HEIC2AVIF_Setup.exe` | Installationsprogramm (empfohlen). Installiert ohne Administratorrechte für den aktuellen Benutzer, wahlweise (mit Adminrechten) für alle Benutzer; Startmenü-Eintrag, Deinstallation über *Einstellungen › Apps*. |
-| `HS-HEIC2AVIF.zip` | Portable Version: entpacken und `HS-HEIC2AVIF.exe` starten. Der Ordner `ImageMagick` muss daneben liegen bleiben. |
+| `HS-HEIC2AVIF_Setup.exe` | Installer (recommended). Installs without administrator rights for the current user, optionally (with admin rights) for all users; Start menu entry, uninstall via *Settings › Apps*. |
+| `HS-HEIC2AVIF.zip` | Portable version: extract and run `HS-HEIC2AVIF.exe`. The folder `ImageMagick` must stay next to it. |
 
-> **Hinweis zu SmartScreen:** Programm und Setup sind nicht digital signiert. Windows meldet beim ersten Start daher eventuell „Der Computer wurde durch Windows geschützt“. Starten über *Weitere Informationen › Trotzdem ausführen*.
+> **SmartScreen note:** Program and setup are not digitally signed. Windows may report “Windows protected your PC” on first start. Choose *More info › Run anyway*.
 
-## Bedienung
+## Usage
 
-1. Fotos oder Ordner ins Fenster ziehen (oder auf die Ablagefläche klicken).
-2. Speicherort wählen – Standard ist der Ordner des Originals.
-3. Optional AVIF-Qualität, maximale Größe, „vorhandene AVIFs überschreiben“ und „Metadaten entfernen“ einstellen.
-4. **In AVIF umwandeln** klicken.
+1. Drag photos or folders into the window (or click the drop area).
+2. Choose where to save – by default the folder of the original.
+3. Optionally set AVIF quality, maximum size, “overwrite existing AVIFs” and “Remove metadata”.
+4. Click **Convert to AVIF**.
 
-| Stufe | Dateigröße* | Einsatz |
+| Level | File size* | Use |
 |---|---|---|
-| Niedrig | ca. 2/5 | kleinste Dateien, Verluste bei genauem Hinsehen |
-| Mittel | ca. 3/5 | Webseiten und E-Mail |
-| Hoch | ca. 4/5 | kaum sichtbarer Unterschied |
-| Sehr hoch | 100 % | kein sichtbarer Unterschied zum Original (Standard) |
+| Low | about 2/5 | smallest files, losses visible on close inspection |
+| Medium | about 3/5 | websites and e-mail |
+| High | about 4/5 | barely visible difference |
+| Very high | 100 % | no visible difference from the original (default) |
 
-\* bezogen auf „Sehr hoch“, gemessen an einem 18-MP-iPhone-Foto
+\* relative to “Very high”, measured on an 18 MP iPhone photo
 
-Aus HEIC-Fotos entstehen ähnlich große AVIF-Dateien – beide Formate komprimieren ähnlich gut, der Gewinn ist hier die Browser-Unterstützung. Aus JPG und PNG entstehen deutlich kleinere Dateien; mit „Maximale Größe“ schrumpfen Handyfotos für das Web meist um über 90 %.
+HEIC photos produce AVIF files of a similar size – both formats compress about equally well, the benefit is browser support. JPG and PNG produce considerably smaller files; with “Maximum size”, phone photos for the web usually shrink by more than 90 %.
 
-Kommandozeile (ein Ordner, mit Log-Datei):
-
-```powershell
-.\HEIC2AVIF_loc.ps1 -Quelle 'D:\Webseite\bilder' -Rekursiv -MaxKante 1920 -OhneMetadaten
-```
-
-Weitere Hinweise stehen in der [ReadMe.txt](ReadMe.txt), die auch dem Programm beiliegt.
-
-## Selbst bauen
-
-Benötigt: ein aktuelles [.NET SDK](https://dotnet.microsoft.com/download) (getestet mit .NET 10) und für das Setup [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup --scope user`).
+Command line (one folder, with log file):
 
 ```powershell
-.\build.ps1             # Programm, ZIP und Setup → dist\
-.\build.ps1 -OhneSetup  # ohne Inno Setup
+.\HEIC2AVIF_loc.ps1 -Source 'D:\Website\images' -Recurse -MaxEdge 1920 -StripMetadata
 ```
 
-Das Skript lädt beim ersten Lauf das portable ImageMagick von GitHub (Prüfung per SHA256), baut die App und erzeugt in `dist\` den Programmordner, das ZIP und das Setup. Die Version wird nur in `src\Directory.Build.props` gepflegt.
+Further notes are in [ReadMe.txt](ReadMe.txt), which also ships with the program.
 
-## Lizenz
+## Build it yourself
 
-HS-HEIC2AVIF steht unter der [MIT-Lizenz](LICENSE.txt) – © 2026 [HubeSoft](https://hubesoft.de).
+Required: a current [.NET SDK](https://dotnet.microsoft.com/download) (tested with .NET 10) and, for the setup, [Inno Setup 6](https://jrsoftware.org/isinfo.php) (`winget install JRSoftware.InnoSetup --scope user`).
 
-Die Pakete enthalten unverändert das portable [ImageMagick](https://imagemagick.org) 7.1.2-36 ([ImageMagick-Lizenz](https://imagemagick.org/license/)). `magick.exe` enthält fest eingebundene Bibliotheken unter eigenen Lizenzen, u. a. libheif und libde265 (LGPL), aom (BSD) sowie cairo (MPL); vollständige Liste, Lizenztexte und Quellen in `ImageMagick\NOTICE.txt` im Paket. HS-HEIC2AVIF ruft `magick.exe` nur als eigenständiges Programm auf.
+```powershell
+.\build.ps1             # program, ZIP and setup → dist\
+.\build.ps1 -OhneSetup  # without Inno Setup
+```
+
+On first run the script downloads the portable ImageMagick from GitHub (verified by SHA256), builds the app and creates the program folder, ZIP and setup in `dist\`. The version is maintained only in `src\Directory.Build.props`. Source code identifiers and comments are in German.
+
+## License
+
+HS-HEIC2AVIF is licensed under the [MIT License](LICENSE.txt) – © 2026 [HubeSoft](https://hubesoft.de).
+
+The packages contain the portable [ImageMagick](https://imagemagick.org) 7.1.2-36 unmodified ([ImageMagick licence](https://imagemagick.org/license/)). `magick.exe` contains statically linked libraries under their own licences, among others libheif and libde265 (LGPL), aom (BSD) and cairo (MPL); the complete list, licence texts and sources are in `ImageMagick\NOTICE.txt` in the package. HS-HEIC2AVIF only calls `magick.exe` as a separate program.

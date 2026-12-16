@@ -12,7 +12,7 @@ namespace HubeSoft.HEIC2AVIF
         public const string Name = "HS-HEIC2AVIF";
 
         /// <summary>Kurzbeschreibung für Kopfbereich und Über-Dialog.</summary>
-        public const string Description = "HEIC-, JPG- und PNG-Fotos in AVIF für das Web umwandeln";
+        public static string Description => Texte.T("App_Beschreibung");
 
         /// <summary>Webseite des Herstellers (auch im Installer als AppPublisherURL eingetragen).</summary>
         public const string Website = "https://hubesoft.de";

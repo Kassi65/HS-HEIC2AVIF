@@ -15,16 +15,32 @@
     -OhneMetadaten  EXIF/XMP (GPS, Kamera, Aufnahmedatum) entfernen; das Farbprofil bleibt
     -Rekursiv       Unterordner einbeziehen
     -Ueberschreiben vorhandene AVIFs neu erzeugen (sonst übersprungen)
+    -Sprache        Meldungen in de, en, es oder fr (Standard: wie Windows, sonst Englisch)
+  Englische Namen der Parameter: -Source, -Quality, -MaxEdge, -StripMetadata, -Recurse, -Overwrite, -Language
 #>
 param(
     [Parameter(Mandatory)][ValidateScript({ Test-Path -LiteralPath $_ -PathType Container })]
-    [string]$Quelle,
-    [ValidateRange(1,100)][int]$Qualitaet = 80,
-    [ValidateRange(0,65535)][int]$MaxKante = 0,
-    [switch]$OhneMetadaten,
-    [switch]$Rekursiv,
-    [switch]$Ueberschreiben
+    [Alias('Source')][string]$Quelle,
+    [ValidateRange(1,100)][Alias('Quality')][int]$Qualitaet = 80,
+    [ValidateRange(0,65535)][Alias('MaxEdge')][int]$MaxKante = 0,
+    [Alias('StripMetadata')][switch]$OhneMetadaten,
+    [Alias('Recurse')][switch]$Rekursiv,
+    [Alias('Overwrite')][switch]$Ueberschreiben,
+    [ValidateSet('de', 'en', 'es', 'fr')][Alias('Language')][string]$Sprache
 )
+
+if (-not $Sprache) { $Sprache = (Get-UICulture).TwoLetterISOLanguageName }
+if ($Sprache -notin 'de', 'en', 'es', 'fr') { $Sprache = 'en' }
+$texte = @{
+    de = @{ Wandle = 'Wandle um: {0}'; Fehler = 'FEHLER'; Gesamt = ' Zusammen {0:N1} MB -> {1:N1} MB.'
+            Fertig = 'Fertig: {0} umgewandelt, {1} übersprungen, {2} Fehler.{3} Log: {4}' }
+    en = @{ Wandle = 'Converting: {0}'; Fehler = 'ERROR'; Gesamt = ' Total {0:N1} MB -> {1:N1} MB.'
+            Fertig = 'Finished: {0} converted, {1} skipped, {2} errors.{3} Log: {4}' }
+    es = @{ Wandle = 'Convirtiendo: {0}'; Fehler = 'ERROR'; Gesamt = ' En total {0:N1} MB -> {1:N1} MB.'
+            Fertig = 'Terminado: {0} convertidas, {1} omitidas, {2} errores.{3} Registro: {4}' }
+    fr = @{ Wandle = 'Conversion : {0}'; Fehler = 'ERREUR'; Gesamt = ' Au total {0:N1} Mo -> {1:N1} Mo.'
+            Fertig = 'Terminé : {0} converties, {1} ignorées, {2} erreurs.{3} Journal : {4}' }
+}[$Sprache]
 
 $magick = Join-Path $PSScriptRoot 'ImageMagick\magick.exe'
 if (Test-Path -LiteralPath $magick) {
@@ -61,7 +77,7 @@ foreach ($f in $dateien) {
 
     try {
         # Erst .part schreiben, damit Abbrüche keine halben AVIFs hinterlassen.
-        Write-Host "Wandle um: $($f.Name)"
+        Write-Host ($texte.Wandle -f $f.Name)
         $out = & $magick "$($f.FullName)[0]" @optionen "avif:$tmp" 2>&1
         if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $tmp)) { throw ($out -join ' ') }
         if (Test-Path -LiteralPath $ziel) { Remove-Item -LiteralPath $ziel -Force }
@@ -74,8 +90,8 @@ foreach ($f in $dateien) {
     }
     catch {
         Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue
-        $err++; "FEHLER $($f.FullName): $_" | Add-Content -LiteralPath $log -Encoding UTF8
+        $err++; "$($texte.Fehler) $($f.FullName): $_" | Add-Content -LiteralPath $log -Encoding UTF8
     }
 }
-$groesse = if ($ok -gt 0) { ' Zusammen {0:N1} MB -> {1:N1} MB.' -f ($vorher / 1MB), ($nachher / 1MB) } else { '' }
-Write-Host "Fertig: $ok umgewandelt, $skip übersprungen, $err Fehler.$groesse Log: $log"
+$groesse = if ($ok -gt 0) { $texte.Gesamt -f ($vorher / 1MB), ($nachher / 1MB) } else { '' }
+Write-Host ($texte.Fertig -f $ok, $skip, $err, $groesse, $log)

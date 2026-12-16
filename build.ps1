@@ -22,12 +22,17 @@ $prog    = ([xml](Get-Content -LiteralPath $projekt -Raw -Encoding UTF8)).Projec
 if (-not $version) { throw "<Version> fehlt in $props." }
 if (-not $prog)    { throw "<AssemblyName> fehlt in $projekt." }
 
-# ReadMe muss zur Version passen (Kopfzeile und Versionsliste)
-$readme = Get-Content -LiteralPath (Join-Path $root 'ReadMe.txt') -Raw -Encoding UTF8
+# Alle vier ReadMe-Dateien müssen zur Version passen (Kopfzeile und Versionsliste)
 $v = [regex]::Escape($version)
-if ($readme -notmatch "(?m)^$([regex]::Escape($prog)) $v\s*$" -or $readme -notmatch "(?m)^$v\s") {
-    throw "ReadMe.txt nennt '$prog $version' nicht in Kopfzeile und Versionsliste – bitte nachtragen."
+foreach ($datei in 'ReadMe.txt', 'ReadMe.de.txt', 'ReadMe.es.txt', 'ReadMe.fr.txt') {
+    $readme = Get-Content -LiteralPath (Join-Path $root $datei) -Raw -Encoding UTF8
+    if ($readme -notmatch "(?m)^$([regex]::Escape($prog)) $v\s*$" -or $readme -notmatch "(?m)^$v\s") {
+        throw "$datei nennt '$prog $version' nicht in Kopfzeile und Versionsliste – bitte nachtragen."
+    }
 }
+
+# Texte: alle Schlüssel in allen vier Sprachen, gleiche Platzhalter
+& (Join-Path $root 'tools\Pruefe-Sprachen.ps1')
 
 # Portables ImageMagick (nicht im Git-Repository) bei Bedarf herunterladen und prüfen.
 # Neue Version: Name und SHA256 aus dem GitHub-Release übernehmen (Feld "digest" des Assets).

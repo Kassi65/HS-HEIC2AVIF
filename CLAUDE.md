@@ -15,7 +15,8 @@ Aufbau, Design und Auslieferung folgen dem HubeSoft-Design aus `D:\Claude\HS-Coo
   - `Converter.cs` – ein Aufruf von `magick.exe` pro Datei, asynchron; `ConvertOptions` (Qualität, maximale Kante, Metadaten entfernen); `BuildArguments` baut die Kommandozeile.
   - `Settings.cs` – `%APPDATA%\HubeSoft\HS-HEIC2AVIF\einstellungen.ini` (Zeilen `Schlüssel=Wert`: `Darstellung`, `Qualitaet`, `MaxKante`, `MetadatenEntfernen`).
   - `AppInfo.cs` – Name (muss zu `<AssemblyName>` passen), Kurzbeschreibung, Version/Copyright aus den Assembly-Attributen, Datenordner.
-  - `Design\` – **gemeinsame Design-Dateien aus HS-CoopDesign** (`Theme.cs`, `UiControls.cs`, `ThemedForm.cs`, Namespace `HubeSoft.Design`). Nicht hier ändern, sondern in `D:\Claude\HS-CoopDesign\design\` und per `Design-Abgleich.ps1` übernehmen.
+  - `Texte.cs` + `Texte[.de|.es|.fr].resx` – alle Texte (Englisch = Rückfall), Zugriff per `T("…")`/`F("…")`. Sichtbare Texte setzt `MainForm.ApplyTexts()`, Statusmeldungen und Listenstatus werden als Funktion gemerkt (Sprachwechsel sofort). Regeln: `DESIGN.md` in HS-CoopDesign, „Texte und Sprachen“. `tools\Pruefe-Sprachen.ps1` prüft die Vollständigkeit (läuft in `build.ps1`).
+  - `Design\` – **gemeinsame Design-Dateien aus HS-CoopDesign** (`Theme.cs`, `UiControls.cs`, `ThemedForm.cs`, `Sprache.cs`, `SprachMenu.cs`, `DesignTexte*`, Namespace `HubeSoft.Design`). Nicht hier ändern, sondern in `D:\Claude\HS-CoopDesign\design\` und per `Design-Abgleich.ps1` übernehmen.
 - `ImageMagick\` – portables ImageMagick 7.1.2-36 Q16 x64 (dieselbe Version wie HS-HEIC2JPG; kann AVIF schreiben über libheif + aom). Nur `magick.exe` + Konfig-XMLs + Lizenzdateien. **Nicht im Repository** (`.gitignore`): `build.ps1` lädt das Archiv bei fehlender/abweichender Version von GitHub, prüft SHA256 (`$imVersion`/`$imSha256`) und entpackt mit Windows-`tar`. Die csproj kopiert es neben die exe; `AppInfo.MagickPath` = `<exe-Ordner>\ImageMagick\magick.exe`.
 - `HEIC2AVIF_loc.ps1` – Kommandozeilen-Variante (Ordner umwandeln, Log-Datei); gleiche ImageMagick-Regeln wie `Converter.BuildArguments` – Änderungen in beiden nachziehen.
 - `installer\HS-HEIC2AVIF.iss` – Inno Setup 6 (pro Benutzer ohne Adminrechte, x64). Die `AppId`-GUID nach der ersten Veröffentlichung nie ändern.
@@ -29,7 +30,8 @@ Aufbau, Design und Auslieferung folgen dem HubeSoft-Design aus `D:\Claude\HS-Coo
 dotnet build src\HSHEIC2AVIF\HSHEIC2AVIF.csproj
 ```
 
-- `build.ps1` bricht ab, wenn `ReadMe.txt` die Version nicht in der Kopfzeile (`HS-HEIC2AVIF x.y.z`) **und** im Abschnitt „Versionen“ nennt.
+- `build.ps1` bricht ab, wenn eine der vier `ReadMe*.txt` (`ReadMe.txt` = Englisch, `.de`, `.es`, `.fr`) die Version nicht in der Kopfzeile (`HS-HEIC2AVIF x.y.z`) **und** in der Versionsliste nennt.
+- Sprachen: GitHub-Seite `README.md` (Englisch) und `README.de/.es/.fr.md` mit Screenshots `docs\screenshot-<sprache>-hell|dunkel.png`. „About“ und Release-Texte englisch + deutsch.
 - Installer testen ohne Spuren: `Setup.exe /VERYSILENT /CURRENTUSER /DIR=<Testordner>`, danach `<Testordner>\unins000.exe /VERYSILENT`.
 
 ## ImageMagick und AVIF
@@ -41,7 +43,7 @@ dotnet build src\HSHEIC2AVIF\HSHEIC2AVIF.csproj
   - Metadaten entfernen mit `+profile "!icc,*"`, **nicht** mit `-strip`: iPhone-Fotos sind Display P3; ohne ICC-Profil zeigen Browser sie als sRGB mit blassen Farben.
   - `heic:speed=8`: an einem 18-MP-iPhone-Foto 4,7 s statt 10 s (speed 6) bei ~7 % größerer Datei; speed 9 nur 2,2 s, aber spürbar schlechteres Verhältnis.
   - Erst `.part`, dann umbenennen: abgebrochene Läufe hinterlassen keine halben AVIFs. stderr von `magick.exe` ist UTF-8.
-- **Qualitätsstufen** (`QualityLevels` in `MainForm.cs`): Niedrig 50 / Mittel 60 / Hoch 70 / Sehr hoch 80 = Standard. Gemessen (18-MP-HEIC, Abweichung per `magick compare -metric SSIM`): q80 ≈ JPG 92 in der Bildtreue bei 58 % der JPG-Größe; Größen relativ zu q80: 42 / 59 / 79 %. Aus HEIC wird AVIF kaum kleiner (−5 %), aus JPG/PNG deutlich. Bei geänderten Werten Hinweistexte, `ReadMe.txt` und `README.md` anpassen.
+- **Qualitätsstufen** (`QualityLevels` in `MainForm.cs`): Niedrig 50 / Mittel 60 / Hoch 70 / Sehr hoch 80 = Standard. Gemessen (18-MP-HEIC, Abweichung per `magick compare -metric SSIM`): q80 ≈ JPG 92 in der Bildtreue bei 58 % der JPG-Größe; Größen relativ zu q80: 42 / 59 / 79 %. Aus HEIC wird AVIF kaum kleiner (−5 %), aus JPG/PNG deutlich. Bei geänderten Werten die Hinweistexte (`Texte*.resx`), alle `ReadMe*.txt` und `README*.md` anpassen.
 - **Quellformate:** `.heic .heif .jpg .jpeg .png` (`Extensions` in `MainForm.cs` und im Skript); `.avif` bewusst nicht.
 - **Zeitstempel:** AVIF übernimmt `CreationTime`/`LastWriteTime` des Originals. Vorhandene AVIFs werden standardmäßig übersprungen.
 - **Testen ohne Klicken:** exe mit Ordner als Argument starten (lädt die Fotos vor); WinForms-Knöpfe per `PostMessage(hwnd, BM_CLICK=0xF5)` auslösen. Metadaten prüfen: `ImageMagick\magick.exe identify -format '%[profiles] %[icc:description] %[EXIF:*]' <datei>`.
@@ -55,4 +57,4 @@ dotnet build src\HSHEIC2AVIF\HSHEIC2AVIF.csproj
 - Während eines Laufs ist die Bearbeitung gesperrt; Schließen bricht erst ab und schließt danach.
 - **Screenshots** für `docs\` nur mit neutralen Demo-Inhalten (keine Benutzernamen, privaten Pfade).
 - **Urheber/Lizenz:** Als Urheber wird ausschließlich HubeSoft genannt.
-- **Dateikodierung:** `.ps1` und `.iss` als UTF-8 **mit BOM** (Windows PowerShell 5.1, Inno Setup), `ReadMe.txt`/`LICENSE.txt` mit CRLF. Bezeichner, UI-Texte und Kommentare sind deutsch.
+- **Dateikodierung:** `.ps1` und `.iss` als UTF-8 **mit BOM** (Windows PowerShell 5.1, Inno Setup), `ReadMe.txt`/`LICENSE.txt` mit CRLF. Bezeichner und Kommentare sind deutsch; UI-Texte, ReadMe und README gibt es in de, en, es, fr (Installer ebenso).

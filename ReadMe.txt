@@ -1,120 +1,121 @@
-HS-HEIC2AVIF 1.0.0
+﻿HS-HEIC2AVIF 1.1.0
 ==================
-HubeSoft – MIT-Lizenz – https://hubesoft.de
+HubeSoft – MIT License – https://hubesoft.de
 
-Wandelt HEIC/HEIF-Fotos (z. B. vom iPhone) sowie JPG- und PNG-Bilder in
-AVIF um. AVIF zeigen alle großen Browser an; es eignet sich daher besonders
-für Webseiten: bei gleicher Bildqualität deutlich kleinere Dateien als JPG.
-Die Umwandlung läuft lokal auf dem eigenen PC, es wird nichts hochgeladen.
+Converts HEIC/HEIF photos (e.g. from an iPhone) as well as JPG and PNG
+images to AVIF. All major browsers display AVIF, which makes it ideal for
+websites: considerably smaller files than JPG at the same image quality.
+The conversion runs locally on your own PC, nothing is uploaded.
 
 Installation
 ------------
-Voraussetzung: Windows 10 oder 11 (64 Bit).
+Requirement: Windows 10 or 11 (64-bit).
 
-Mit Installationsprogramm (empfohlen):
-  HS-HEIC2AVIF_Setup.exe starten und dem Assistenten folgen.
-  Administratorrechte sind nicht nötig. Danach ist HS-HEIC2AVIF im
-  Startmenü zu finden; entfernen über Windows-Einstellungen > Apps.
+With the installer (recommended):
+  Run HS-HEIC2AVIF_Setup.exe and follow the wizard. Administrator rights
+  are not required. HS-HEIC2AVIF then appears in the Start menu; remove it
+  via Windows Settings > Apps.
 
-Hinweis zu Windows SmartScreen:
-  Programm und Installationsprogramm sind nicht digital signiert. Beim
-  ersten Start kann Windows daher "Der Computer wurde durch Windows
-  geschützt" bzw. "Unbekannter Herausgeber" melden. Starten über
-  "Weitere Informationen" > "Trotzdem ausführen".
+Note on Windows SmartScreen:
+  The program and the installer are not digitally signed, so Windows may
+  report "Windows protected your PC" or "Unknown publisher" on first start.
+  Choose "More info" > "Run anyway".
 
-Ohne Installation (portabel):
-  ZIP-Datei entpacken und HS-HEIC2AVIF.exe per Doppelklick starten.
-  Den Ordner "ImageMagick" nicht löschen oder verschieben – er muss
-  neben HS-HEIC2AVIF.exe liegen.
+Without installation (portable):
+  Extract the ZIP file and double-click HS-HEIC2AVIF.exe. Do not delete or
+  move the folder "ImageMagick" - it must stay next to HS-HEIC2AVIF.exe.
 
-Bedienung
----------
-1. HEIC-, HEIF-, JPG- oder PNG-Dateien oder ganze Ordner in das Fenster
-   ziehen (Ordner werden samt Unterordnern durchsucht). Alternativ
-   "Fotos hinzufügen …" oder Dateien direkt auf HS-HEIC2AVIF.exe ziehen.
-2. Speicherort wählen: Standard ist der Ordner des Originals, wahlweise
-   ein anderer Ordner.
-3. Optional einstellen:
-   AVIF-Qualität
-     Niedrig    kleinste Dateien (ca. 2/5), Verluste bei genauem Hinsehen
-     Mittel     gut für Webseiten und E-Mail (ca. 3/5 der Dateigröße)
-     Hoch       kaum sichtbarer Unterschied (ca. 4/5 der Dateigröße)
-     Sehr hoch  kein sichtbarer Unterschied zum Original (Standard)
-     Die Größenangaben beziehen sich auf "Sehr hoch". "Sehr hoch"
-     entspricht etwa einem JPG mit Qualität 92 bei rund 40-60 % weniger
-     Dateigröße.
-   Maximale Größe
-     Originalgröße (Standard) oder lange Kante höchstens 3840, 2560, 1920
-     bzw. 1280 Pixel. Es wird nur verkleinert, nie vergrößert.
-   Optionen
-     "vorhandene AVIFs überschreiben" – sonst werden sie übersprungen.
-     "Metadaten entfernen" – entfernt EXIF- und XMP-Daten (Aufnahmeort/
-     GPS, Kamera, Aufnahmedatum). Empfohlen für Bilder, die veröffentlicht
-     werden. Das Farbprofil bleibt erhalten, damit die Farben stimmen.
-   Die Einstellungen werden gespeichert.
-4. "In AVIF umwandeln" klicken. In der Liste und der Statuszeile steht,
-   wie viel kleiner die Dateien geworden sind.
+Usage
+-----
+1. Drag HEIC, HEIF, JPG or PNG files or whole folders into the window
+   (folders are searched including subfolders). Alternatively use
+   "Add photos …" or drop files directly onto HS-HEIC2AVIF.exe.
+2. Choose where to save: by default the folder of the original, or another
+   folder.
+3. Optional settings:
+   AVIF quality
+     Low        smallest files (about 2/5), losses visible on close look
+     Medium     good for websites and e-mail (about 3/5 of the file size)
+     High       barely visible difference (about 4/5 of the file size)
+     Very high  no visible difference from the original (default)
+     The sizes are relative to "Very high". "Very high" corresponds roughly
+     to a JPG with quality 92 at about 40-60 % smaller files.
+   Maximum size
+     Original size (default) or long edge at most 3840, 2560, 1920 or
+     1280 pixels. Images are only scaled down, never up.
+   Options
+     "overwrite existing AVIFs" - otherwise they are skipped.
+     "Remove metadata" - removes EXIF and XMP data (location/GPS, camera,
+     capture date). Recommended for images you publish. The colour profile
+     is kept so that colours stay correct.
+   The settings are saved.
+4. Click "Convert to AVIF". The list and the status line show how much
+   smaller the files have become.
 
-Hinweise
---------
-- Ohne "Metadaten entfernen" bleiben EXIF-, XMP- und Farbprofildaten
-  erhalten (Aufnahmedatum, Kamera, Objektiv, GPS usw.).
-- Hochkant aufgenommene Fotos werden richtig gedreht.
-- Die AVIF-Datei erhält Erstell- und Änderungsdatum des Originals.
-- Aus HEIC-Fotos entstehen ähnlich große AVIF-Dateien (beide Formate
-  komprimieren ähnlich gut) – der Gewinn ist hier, dass Browser AVIF
-  anzeigen können. Aus JPG und PNG entstehen deutlich kleinere Dateien.
-- Die Umwandlung braucht je nach Bildgröße und PC einige Sekunden pro
-  Foto (AVIF ist aufwendig zu berechnen). Mit "Maximale Größe" geht es
-  deutlich schneller.
-- Doppelklick auf eine Zeile zeigt die Datei im Explorer;
-  Entf entfernt markierte Einträge aus der Liste.
-- Die Umwandlung lässt sich jederzeit abbrechen; es bleiben keine halb
-  geschriebenen Dateien zurück.
-- Menü "Darstellung": "System" (Standard) folgt der Windows-Einstellung für
-  den hellen/dunklen App-Modus; alternativ fest "Hell" oder "Dunkel".
-  Die Auswahl wird gespeichert unter
+Notes
+-----
+- Without "Remove metadata", EXIF, XMP and colour profile data are kept
+  (capture date, camera, lens, GPS and so on).
+- Portrait photos are rotated correctly.
+- The AVIF file gets the creation and modification date of the original.
+- HEIC photos produce AVIF files of a similar size (both formats compress
+  about equally well) - the benefit is that browsers can display AVIF.
+  JPG and PNG produce considerably smaller files.
+- Depending on image size and PC, converting takes a few seconds per photo
+  (AVIF is expensive to compute). With "Maximum size" it is much faster.
+- Double-clicking a row shows the file in Explorer; Del removes selected
+  entries from the list.
+- The conversion can be cancelled at any time; no half-written files remain.
+- Menu "Language": "Same as Windows" (default) follows the Windows display
+  language (German, English, Spanish or French, otherwise English). The
+  change takes effect immediately and is saved. The start parameter
+  /lang:de, /lang:en, /lang:es or /lang:fr applies to that start only.
+- Menu "Appearance": "System" (default) follows the Windows light/dark app
+  mode; alternatively "Light" or "Dark".
+  The choices are stored in
   %APPDATA%\HubeSoft\HS-HEIC2AVIF\einstellungen.ini
-- Bedienung per Tastatur: Alt zeigt die Tastenkürzel an (z. B. Alt+U zum
-  Umwandeln, Alt+A für das Menü Darstellung); Tab wechselt zwischen den
-  Feldern.
-- Barrierefreiheit: Die Schrift folgt der Windows-Einstellung "Textgröße"
-  (mindestens 10 pt), alle Texte erfüllen den Mindestkontrast nach
-  WCAG 2.1 AA, Statusmeldungen werden Screenreadern angesagt. Ein
-  Windows-Kontrastdesign wird automatisch übernommen.
+- Keyboard: Alt shows the access keys (e.g. Alt+V to convert, Alt+A for the
+  Appearance menu); Tab moves between fields.
+- Accessibility: the font follows the Windows "Text size" setting (at least
+  10 pt), all text meets the WCAG 2.1 AA minimum contrast, status messages
+  are announced to screen readers. Windows contrast themes are applied.
 
-Kommandozeile
--------------
-Für Fortgeschrittene liegt HEIC2AVIF_loc.ps1 bei. Es wandelt einen ganzen
-Ordner ohne Oberfläche um und schreibt dort eine Log-Datei:
-  .\HEIC2AVIF_loc.ps1 -Quelle 'D:\Fotos\iPhone' -Rekursiv
-  .\HEIC2AVIF_loc.ps1 -Quelle 'D:\Webseite\bilder' -MaxKante 1920 -OhneMetadaten
-Weitere Parameter: -Qualitaet 1-100 (Standard 80), -Ueberschreiben.
-Es nutzt dasselbe mitgelieferte ImageMagick und muss daher ebenfalls neben
-dem Ordner "ImageMagick" liegen.
+Command line
+------------
+For advanced users, HEIC2AVIF_loc.ps1 is included. It converts a whole
+folder without a user interface and writes a log file there:
+  .\HEIC2AVIF_loc.ps1 -Source 'D:\Photos\iPhone' -Recurse
+  .\HEIC2AVIF_loc.ps1 -Source 'D:\Website\images' -MaxEdge 1920 -StripMetadata
+Further parameters: -Quality 1-100 (default 80), -Overwrite,
+-Language de|en|es|fr (default: same as Windows). The German parameter names
+(-Quelle, -Qualitaet, -MaxKante, ...) work as well.
+It uses the same bundled ImageMagick and therefore also has to stay next to
+the folder "ImageMagick".
 
-Lizenz
-------
-HS-HEIC2AVIF: MIT-Lizenz, Copyright (c) 2026 HubeSoft (siehe LICENSE.txt).
-Enthält ImageMagick 7 (ImageMagick-Lizenz, siehe ImageMagick\LICENSE.txt).
+License
+-------
+HS-HEIC2AVIF: MIT License, Copyright (c) 2026 HubeSoft (see LICENSE.txt).
+Includes ImageMagick 7 (ImageMagick licence, see ImageMagick\LICENSE.txt).
 
-Drittkomponenten
-----------------
-Mitgeliefert wird unverändert das portable ImageMagick 7.1.2-36 Q16 x64
-(ImageMagick\magick.exe) von https://imagemagick.org, bezogen aus
+Third-party components
+----------------------
+The portable ImageMagick 7.1.2-36 Q16 x64 (ImageMagick\magick.exe) from
+https://imagemagick.org is included unmodified, obtained from
   https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.2-36
-magick.exe enthält fest eingebundene Bibliotheken unter eigenen Lizenzen,
-u. a. libheif und libde265 (HEIC-Dekodierung), glib, fribidi, libraw und
-liblzma unter der GNU LGPL, cairo unter der Mozilla Public License sowie
-aom (AV1-Kodierung, BSD-Lizenz der Alliance for Open Media).
-Vollständige Liste, Versionen und Lizenztexte: ImageMagick\NOTICE.txt.
-Der Quellcode dieser Bibliotheken ist in den dort genannten Repositories
-unter https://github.com/ImageMagick verfügbar (genaue Stände in
-NOTICE.txt). HS-HEIC2AVIF ruft magick.exe nur als eigenständiges Programm
-auf; die MIT-Lizenz von HS-HEIC2AVIF gilt nicht für ImageMagick.
+magick.exe contains statically linked libraries under their own licences,
+among others libheif and libde265 (HEIC decoding), glib, fribidi, libraw
+and liblzma under the GNU LGPL, cairo under the Mozilla Public License and
+aom (AV1 encoding, BSD licence of the Alliance for Open Media).
+Complete list, versions and licence texts: ImageMagick\NOTICE.txt.
+The source code of these libraries is available in the repositories named
+there under https://github.com/ImageMagick (exact revisions in NOTICE.txt).
+HS-HEIC2AVIF only calls magick.exe as a separate program; the MIT License of
+HS-HEIC2AVIF does not apply to ImageMagick.
 
-Webseite: https://hubesoft.de
+Website: https://hubesoft.de
 
-Versionen
----------
-1.0.0  Erste Version.
+Version history
+---------------
+1.1.0  User interface, installer and documentation in German, English,
+       Spanish and French.
+1.0.0  First version.

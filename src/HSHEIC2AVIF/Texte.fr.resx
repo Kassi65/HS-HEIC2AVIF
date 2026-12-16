@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Beschreibung" xml:space="preserve"><value>Convertir des photos HEIC, JPG et PNG en AVIF pour le web</value></data>
+  <data name="Fenstertitel" xml:space="preserve"><value>{0} – convertir des photos en AVIF</value></data>
+  <data name="Untertitel" xml:space="preserve"><value>Convertir des photos HEIC, JPG et PNG en AVIF : petits fichiers pour le web, en local, sans envoi</value></data>
+  <data name="Menu_Datei" xml:space="preserve"><value>&amp;Fichier</value></data>
+  <data name="Menu_Hinzufuegen" xml:space="preserve"><value>&amp;Ajouter des photos …</value></data>
+  <data name="Menu_Beenden" xml:space="preserve"><value>&amp;Quitter</value></data>
+  <data name="Menu_Darstellung" xml:space="preserve"><value>&amp;Apparence</value></data>
+  <data name="Menu_Sprache" xml:space="preserve"><value>Lan&amp;gue</value></data>
+  <data name="Menu_Hilfe" xml:space="preserve"><value>Ai&amp;de</value></data>
+  <data name="Menu_Webseite" xml:space="preserve"><value>HubeSoft sur le &amp;web (hubesoft.de)</value></data>
+  <data name="Menu_Ueber" xml:space="preserve"><value>À &amp;propos de {0} …</value></data>
+  <data name="Menuezeile" xml:space="preserve"><value>Barre de menus</value></data>
+  <data name="Karte_Fotos" xml:space="preserve"><value>Photos</value></data>
+  <data name="Knopf_Hinzufuegen" xml:space="preserve"><value>Ajouter des &amp;photos …</value></data>
+  <data name="Knopf_Entfernen" xml:space="preserve"><value>&amp;Retirer la sélection</value></data>
+  <data name="Knopf_Leeren" xml:space="preserve"><value>&amp;Vider la liste</value></data>
+  <data name="Feld_Speicherort" xml:space="preserve"><value>Enregistrer dans :</value></data>
+  <data name="Wahl_Original" xml:space="preserve"><value>dossier de l’&amp;original</value></data>
+  <data name="Wahl_Anderer" xml:space="preserve"><value>a&amp;utre dossier :</value></data>
+  <data name="Knopf_Durchsuchen" xml:space="preserve"><value>Par&amp;courir …</value></data>
+  <data name="Name_Durchsuchen" xml:space="preserve"><value>Choisir le dossier de sortie</value></data>
+  <data name="Name_Ausgabeordner" xml:space="preserve"><value>Dossier de sortie</value></data>
+  <data name="Feld_Qualitaet" xml:space="preserve"><value>&amp;Qualité AVIF :</value></data>
+  <data name="Name_Qualitaet" xml:space="preserve"><value>Qualité AVIF</value></data>
+  <data name="Feld_Groesse" xml:space="preserve"><value>&amp;Taille maximale :</value></data>
+  <data name="Name_Groesse" xml:space="preserve"><value>Taille maximale</value></data>
+  <data name="Feld_Optionen" xml:space="preserve"><value>Options :</value></data>
+  <data name="Option_Ueberschreiben" xml:space="preserve"><value>remp&amp;lacer les AVIF existants</value></data>
+  <data name="Option_Metadaten" xml:space="preserve"><value>Supprimer les &amp;métadonnées (GPS, appareil, date de prise de vue)</value></data>
+  <data name="Option_Metadaten_Info" xml:space="preserve"><value>Supprime les données EXIF et XMP (lieu, appareil, date de prise de vue) – recommandé pour les images publiées. Le profil colorimétrique est conservé.</value></data>
+  <data name="Stufe_Niedrig" xml:space="preserve"><value>Basse</value></data>
+  <data name="Stufe_Mittel" xml:space="preserve"><value>Moyenne</value></data>
+  <data name="Stufe_Hoch" xml:space="preserve"><value>Élevée</value></data>
+  <data name="Stufe_SehrHoch" xml:space="preserve"><value>Très élevée</value></data>
+  <data name="Hinweis_Niedrig" xml:space="preserve"><value>fichiers les plus petits (env. ⅖) – pertes visibles de près</value></data>
+  <data name="Hinweis_Mittel" xml:space="preserve"><value>bien pour le web et l’e-mail (env. ⅗ de la taille)</value></data>
+  <data name="Hinweis_Hoch" xml:space="preserve"><value>différence à peine visible (env. ⅘ de la taille)</value></data>
+  <data name="Hinweis_SehrHoch" xml:space="preserve"><value>aucune différence visible avec l’original – recommandé</value></data>
+  <data name="Groesse_Original" xml:space="preserve"><value>Taille d’origine</value></data>
+  <data name="Groesse_Pixel" xml:space="preserve"><value>{0} pixels</value></data>
+  <data name="Hinweis_Original" xml:space="preserve"><value>la taille de l’image ne change pas</value></data>
+  <data name="Hinweis_3840" xml:space="preserve"><value>grand côté de 3840 pixels au maximum – écrans 4K</value></data>
+  <data name="Hinweis_2560" xml:space="preserve"><value>grand côté de 2560 pixels au maximum – grandes images sur le web</value></data>
+  <data name="Hinweis_1920" xml:space="preserve"><value>grand côté de 1920 pixels au maximum – Full HD, galeries</value></data>
+  <data name="Hinweis_1280" xml:space="preserve"><value>grand côté de 1280 pixels au maximum – images dans un texte</value></data>
+  <data name="Spalte_Datei" xml:space="preserve"><value>Fichier</value></data>
+  <data name="Spalte_Ordner" xml:space="preserve"><value>Dossier</value></data>
+  <data name="Spalte_Status" xml:space="preserve"><value>État</value></data>
+  <data name="Liste_Name" xml:space="preserve"><value>Liste des photos</value></data>
+  <data name="Liste_Info" xml:space="preserve"><value>Photos à convertir avec leur état. Suppr retire les entrées sélectionnées ; un double-clic affiche le fichier dans l’Explorateur.</value></data>
+  <data name="Ablage_Haupt" xml:space="preserve"><value>Faites glisser ici des photos HEIC, JPG ou PNG ou des dossiers</value></data>
+  <data name="Ablage_Unter" xml:space="preserve"><value>ou cliquez ici pour sélectionner des photos</value></data>
+  <data name="Ablage_Name" xml:space="preserve"><value>Ajouter des photos – ou faire glisser ici photos et dossiers</value></data>
+  <data name="Name_Aktuell" xml:space="preserve"><value>Photo en cours</value></data>
+  <data name="Name_Fortschritt" xml:space="preserve"><value>Progression de la conversion</value></data>
+  <data name="Knopf_Starten" xml:space="preserve"><value>Conv&amp;ertir en AVIF</value></data>
+  <data name="Knopf_Abbrechen" xml:space="preserve"><value>A&amp;nnuler</value></data>
+  <data name="Status_Bereit" xml:space="preserve"><value>Prêt – ajoutez des photos.</value></data>
+  <data name="Dialog_Ausgabeordner" xml:space="preserve"><value>Choisissez le dossier de sortie des fichiers AVIF</value></data>
+  <data name="Dialog_Fotos" xml:space="preserve"><value>Sélectionner des photos</value></data>
+  <data name="Filter_Fotos" xml:space="preserve"><value>Photos</value></data>
+  <data name="Filter_Heic" xml:space="preserve"><value>Photos HEIC/HEIF</value></data>
+  <data name="Filter_Alle" xml:space="preserve"><value>Tous les fichiers</value></data>
+  <data name="Ergebnis_Bereit" xml:space="preserve"><value>prêt</value></data>
+  <data name="Ein_Foto_Hinzu" xml:space="preserve"><value>1 photo ajoutée.</value></data>
+  <data name="Fotos_Hinzu" xml:space="preserve"><value>{0:N0} photos ajoutées.</value></data>
+  <data name="Keine_Fotos" xml:space="preserve"><value>Aucune nouvelle photo trouvée (HEIC, HEIF, JPG, PNG).</value></data>
+  <data name="Ein_Foto" xml:space="preserve"><value>1 photo</value></data>
+  <data name="Anzahl_Fotos" xml:space="preserve"><value>{0:N0} photos</value></data>
+  <data name="Status_Abbruch" xml:space="preserve"><value>Annulation …</value></data>
+  <data name="Meldung_Zielordner" xml:space="preserve"><value>Choisissez un dossier de sortie existant.</value></data>
+  <data name="Status_AllesFertig" xml:space="preserve"><value>Toutes les photos de la liste sont déjà converties.</value></data>
+  <data name="Status_EinFoto" xml:space="preserve"><value>Conversion d’une photo …</value></data>
+  <data name="Status_Fotos" xml:space="preserve"><value>Conversion de {0:N0} photos …</value></data>
+  <data name="Status_Laeuft" xml:space="preserve"><value>Conversion {0:N0} sur {1:N0}</value></data>
+  <data name="Fehler" xml:space="preserve"><value>Erreur : {0}</value></data>
+  <data name="Fehler_Fehlt" xml:space="preserve"><value>Erreur : le fichier n’existe plus</value></data>
+  <data name="Fehler_Exitcode" xml:space="preserve"><value>Code de sortie d’ImageMagick : {0}</value></data>
+  <data name="Ergebnis_Uebersprungen" xml:space="preserve"><value>ignorée – l’AVIF existe déjà</value></data>
+  <data name="Ergebnis_Laeuft" xml:space="preserve"><value>conversion …</value></data>
+  <data name="Ergebnis_Fertig" xml:space="preserve"><value>convertie – {0} → {1} ({2})</value></data>
+  <data name="Ergebnis_Abgebrochen" xml:space="preserve"><value>annulée</value></data>
+  <data name="Prozent_Weniger" xml:space="preserve"><value>−{0:N0} %</value></data>
+  <data name="Prozent_Mehr" xml:space="preserve"><value>+{0:N0} %</value></data>
+  <data name="Status_Fertig" xml:space="preserve"><value>Terminé : {0:N0} converties, {1:N0} ignorées, {2:N0} erreurs.</value></data>
+  <data name="Status_Abgebrochen" xml:space="preserve"><value>Annulé : {0:N0} converties, {1:N0} ignorées, {2:N0} erreurs.</value></data>
+  <data name="Status_Gesamt" xml:space="preserve"><value> Au total {0} → {1} ({2}).</value></data>
+  <data name="Ueber_Titel" xml:space="preserve"><value>À propos de {0}</value></data>
+  <data name="Ueber_Text" xml:space="preserve"><value>{0}  version {1} (64 bits)
+{2}
+
+{3}
+Texte de la licence : voir LICENSE.txt.
+
+Contient ImageMagick {4}
+© ImageMagick Studio LLC – licence ImageMagick
+(voir ImageMagick\\LICENSE.txt et NOTICE.txt).
+
+Site web : {5}
+
+Ouvrir le site web dans le navigateur maintenant ?</value></data>
+  <data name="Fehler_Browser" xml:space="preserve"><value>Impossible d’ouvrir le navigateur :
+{0}
+
+Adresse : {1}</value></data>
+  <data name="Fehler_Magick" xml:space="preserve"><value>ImageMagick est introuvable :
+{0}
+
+Le dossier « ImageMagick » doit se trouver à côté du programme. Réinstallez le programme ou décompressez entièrement le fichier ZIP.</value></data>
+</root>

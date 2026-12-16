@@ -7,14 +7,16 @@
     <AssemblyName>HS-HEIC2AVIF</AssemblyName>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyTitle>HS-HEIC2AVIF – Fotos in AVIF umwandeln</AssemblyTitle>
-    <Description>HEIC-, JPG- und PNG-Fotos in AVIF für das Web umwandeln</Description>
+    <AssemblyTitle>HS-HEIC2AVIF</AssemblyTitle>
+    <Description>Convert HEIC, JPG and PNG photos to AVIF for the web</Description>
   </PropertyGroup>
 
   <ItemGroup>
     <Reference Include="Microsoft.CSharp" />
     <!-- Programmsymbol zusätzlich als Ressource: für Kopfbereich und Fenster in passender Größe -->
     <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+    <!-- Texte der Design-Bausteine: fester Ressourcenname, unabhängig vom Programm -->
+    <EmbeddedResource Update="Design\DesignTexte*.resx" LogicalName="HubeSoft.Design.%(Filename).resources" />
   </ItemGroup>
 
   <!-- Mitgeliefertes portables ImageMagick, Lizenz, ReadMe und Kommandozeilen-Skript neben die exe kopieren -->
@@ -22,7 +24,7 @@
     <None Include="..\..\ImageMagick\**\*" LinkBase="ImageMagick" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\HEIC2AVIF_loc.ps1" Link="HEIC2AVIF_loc.ps1" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\LICENSE.txt" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\ReadMe.txt" Link="ReadMe.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\ReadMe*.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

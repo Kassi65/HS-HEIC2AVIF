@@ -21,6 +21,13 @@ namespace HubeSoft.HEIC2AVIF
 
         public static void SaveTheme(ThemeMode mode) => Set(ThemeKey, mode.ToString());
 
+        private const string LanguageKey = "Sprache";
+
+        /// <summary>„system“, „de“, „en“, „es“ oder „fr“.</summary>
+        public static string LoadLanguage() => Get(LanguageKey) ?? Sprache.System;
+
+        public static void SaveLanguage(string wahl) => Set(LanguageKey, wahl);
+
         // ------------------------------------------------------------------ ini lesen/schreiben
 
         private static List<KeyValuePair<string, string>> ReadAll()
