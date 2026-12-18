@@ -74,17 +74,6 @@ Required: a current [.NET SDK](https://dotnet.microsoft.com/download) (tested wi
 
 On first run the script downloads the portable ImageMagick from GitHub (verified by SHA256), builds the app and creates the program folder, ZIP and setup in `dist\`. The version is maintained only in `src\Directory.Build.props`. Source code identifiers and comments are in German.
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- Committers and reviewers: [Kassi65](https://github.com/Kassi65)
-- Approvers: [Kassi65](https://github.com/Kassi65)
-
-Program files and setup are built from this repository by GitHub Actions ([release.yml](.github/workflows/release.yml)) and signed through SignPath; every signing request is approved manually.
-
-Privacy policy: This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
-
 ## License
 
 HS-HEIC2AVIF is licensed under the [MIT License](LICENSE.txt) – © 2026 [HubeSoft](https://hubesoft.de).
